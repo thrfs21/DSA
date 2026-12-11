@@ -1,0 +1,15 @@
+class Solution {
+public:
+    bool canMakeSubsequence(string s, string t) {
+        int i = 0;
+        int j = 0;
+        int m = s.size();
+        for(auto c : t) {
+            if(s[i] == c) i++;
+            i = max(i, j+1);
+            if(s[j] == c) j++;
+            if(i == m || j == m) return true;
+        }
+        return false;
+    }
+};
